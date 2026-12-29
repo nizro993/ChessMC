@@ -194,7 +194,10 @@ public class ChessGameScreen extends Screen {
 	}
 
 	@Override
-	public boolean mouseClicked(double mouseX, double mouseY, int button) {
+	public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubled) {
+		double mouseX = event.x();
+		double mouseY = event.y();
+		int button = event.button();
 		if (button == 0 && !game.isGameOver()) {
 			int cell = boardSize / 8;
 			int c = (int) ((mouseX - boardX) / cell);
@@ -217,7 +220,7 @@ public class ChessGameScreen extends Screen {
 				return true;
 			}
 		}
-		return super.mouseClicked(mouseX, mouseY, button);
+		return super.mouseClicked(event, doubled);
 	}
 
 	@Override
