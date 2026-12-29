@@ -1,0 +1,44 @@
+{
+	"schemaVersion": 1,
+	"id": "mcchess",
+	"version": "${version}",
+	"name": "MC Chess",
+	"description": "Шахматы прямо в Minecraft! Клиентский мод с доской, ботами, стилями и анализом ходов (Brilliant / Great / Blunder и т.д.).",
+	"authors": [
+		"MCChess Team"
+	],
+	"contact": {
+		"homepage": "https://github.com/yourname/mcchess",
+		"sources": "https://github.com/yourname/mcchess"
+	},
+	"license": "MIT",
+	"icon": "assets/mcchess/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"com.mcchess.MCChess"
+		],
+		"client": [
+			"com.mcchess.client.MCChessClient"
+		],
+		"modmenu": [
+			"com.mcchess.client.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"mcchess.mixins.json",
+		{
+			"config": "mcchess.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}
